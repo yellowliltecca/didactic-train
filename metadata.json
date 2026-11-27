@@ -1,0 +1,6 @@
+{
+  "name": "KAIRN — Alpine 26",
+  "description": "KAIRN Alpine 26 ski goggles landing hero — Form, Function, Vision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2617 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>КАИРН — Альпин 26</title>
+    <meta name="description" content="КАИРН Альпин 26 — премиальные горнолыжные маски. Форма, функция, видение." />
+    <meta property="og:title" content="КАИРН — Альпин 26" />
+    <meta property="og:description" content="КАИРН Альпин 26 — премиальные горнолыжные маски. Форма, функция, видение." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,100..900&family=Inter:wght@300;400;500;600&family=Unbounded:wght@200..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cyan: #44dafd;
+        --cyan-hover: #6fe3ff;
+        --cream: #f3f1e9;
+        --ink: #0b0e13;
+        --white: #ffffff;
+        --navy-glass: rgba(16, 40, 68, 0.46);
+        --navy-glass-border: rgba(255, 255, 255, 0.18);
+        --blue-circle-glass: rgba(30, 74, 114, 0.3);
+        --rule-color: rgba(255, 255, 255, 0.34);
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --k: min(calc(100vw / 1546), calc(100vh / 1017));
+        --font-display: "Unbounded", "Anybody", system-ui, -apple-system, sans-serif;
+        --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background-color: #16324f;
+        color: var(--white);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 3px;
+      }
+
+      /* =========================================================
+         SCENE: Full-bleed plate + looping motion video + shade
+         ========================================================= */
+      .hero-shell {
+        position: relative;
+        width: 100%;
+        height: 100dvh;
+        min-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #cfe0ed;
+      }
+
+      .scene {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        background-color: #cfe0ed;
+      }
+
+      .scene-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+        display: block;
+      }
+
+      .scene-video {
+        opacity: 0;
+        transition: opacity 0.75s ease;
+        will-change: opacity;
+      }
+
+      .scene-video.is-ready {
+        opacity: 1;
+      }
+
+      .scene-shade {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(22, 52, 84, 0.34) 0%,
+            rgba(22, 52, 84, 0.2) 26%,
+            rgba(22, 52, 84, 0) 55%,
+            rgba(22, 52, 84, 0) 76%,
+            rgba(22, 52, 84, 0.2) 100%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(22, 52, 84, 0.16) 0%,
+            rgba(22, 52, 84, 0) 18%,
+            rgba(22, 52, 84, 0) 80%,
+            rgba(22, 52, 84, 0.22) 100%
+          );
+      }
+
+      /* =========================================================
+         DESKTOP MEASURED CANVAS (1546 x 1017 scaled by --k)
+         ========================================================= */
+      .stage {
+        position: relative;
+        z-index: 2;
+        width: calc(1546 * var(--k));
+        height: calc(1017 * var(--k));
+        flex-shrink: 0;
+      }
+
+      /* Top Navigation Bar */
+      .topbar {
+        position: absolute;
+        top: calc(40 * var(--k));
+        left: calc(56 * var(--k));
+        right: calc(56 * var(--k));
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        z-index: 10;
+      }
+
+      .wordmark {
+        justify-self: start;
+        font-family: var(--font-display);
+        font-size: calc(28 * var(--k));
+        font-weight: 800;
+        font-stretch: 142%;
+        font-variation-settings: "wdth" 142, "wght" 800;
+        letter-spacing: 0.055em;
+        line-height: 1;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        text-shadow: 0 2px 14px rgba(14, 38, 66, 0.22);
+        transition: opacity 180ms ease;
+      }
+
+      .wordmark:hover {
+        opacity: 0.9;
+      }
+
+      .wordmark-ka {
+        color: var(--cyan);
+      }
+
+      .wordmark-irn {
+        color: var(--white);
+      }
+
+      .nav-center {
+        justify-self: center;
+        display: inline-flex;
+        align-items: center;
+        gap: calc(16 * var(--k));
+        font-family: var(--font-display);
+        font-size: calc(13.2 * var(--k));
+        font-weight: 500;
+        font-stretch: 128%;
+        font-variation-settings: "wdth" 128, "wght" 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .nav-link {
+        position: relative;
+        padding: calc(6 * var(--k)) calc(2 * var(--k));
+        color: var(--white);
+        text-shadow: 0 1px 12px rgba(14, 38, 66, 0.24);
+        transition: color 180ms ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1.5px;
+        background: var(--cyan);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .nav-link:hover {
+        color: var(--cyan);
+      }
+
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+
+      .nav-sep {
+        opacity: 0.52;
+        font-weight: 300;
+        user-select: none;
+      }
+
+      .nav-actions {
+        justify-self: end;
+        display: inline-flex;
+        align-items: center;
+        gap: calc(20 * var(--k));
+        white-space: nowrap;
+      }
+
+      .icon-btn {
+        width: calc(36 * var(--k));
+        height: calc(36 * var(--k));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: var(--white);
+        transition: color 180ms ease, background-color 180ms ease;
+      }
+
+      .icon-btn:hover {
+        color: var(--cyan);
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .icon-btn svg {
+        width: calc(21 * var(--k));
+        height: calc(21 * var(--k));
+      }
+
+      .bag-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(10 * var(--k));
+        font-family: var(--font-display);
+        font-size: calc(12.5 * var(--k));
+        font-weight: 600;
+        font-stretch: 128%;
+        font-variation-settings: "wdth" 128, "wght" 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--white);
+        padding: calc(4 * var(--k)) 0;
+        transition: color 180ms ease;
+      }
+
+      .bag-btn:hover {
+        color: var(--cyan);
+      }
+
+      .bag-count {
+        width: calc(28 * var(--k));
+        height: calc(28 * var(--k));
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: calc(12.5 * var(--k));
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(12, 30, 52, 0.16);
+        transition: transform 200ms var(--ease-out), background-color 180ms ease;
+      }
+
+      .bag-btn:hover .bag-count {
+        background: var(--cyan);
+        transform: scale(1.06);
+      }
+
+      .bag-count.is-bumped {
+        transform: scale(1.22);
+        background: var(--cyan);
+      }
+
+      .burger-btn {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        background: rgba(16, 40, 68, 0.34);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: var(--white);
+      }
+
+      /* Middle Left: Dots, Eyebrow, Headline */
+      .hero-copy {
+        position: absolute;
+        left: calc(56 * var(--k));
+        top: calc(256 * var(--k));
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .slider-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(11 * var(--k));
+        margin-bottom: calc(22 * var(--k));
+      }
+
+      .slider-dot {
+        width: calc(9 * var(--k));
+        height: calc(9 * var(--k));
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.48);
+        padding: 0;
+        position: relative;
+        transition: background-color 180ms ease, transform 180ms var(--ease-out);
+      }
+
+      .slider-dot::after {
+        content: "";
+        position: absolute;
+        inset: calc(-8 * var(--k));
+      }
+
+      .slider-dot:hover {
+        background: rgba(255, 255, 255, 0.85);
+        transform: scale(1.18);
+      }
+
+      .slider-dot.is-active {
+        background: var(--cyan);
+        box-shadow: 0 0 calc(10 * var(--k)) rgba(68, 218, 253, 0.55);
+      }
+
+      .eyebrow {
+        font-family: var(--font-display);
+        font-size: calc(11 * var(--k));
+        font-weight: 400;
+        font-stretch: 126%;
+        font-variation-settings: "wdth" 126, "wght" 400;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.94);
+        margin-bottom: calc(18 * var(--k));
+        text-shadow: 0 1px 12px rgba(18, 44, 74, 0.34);
+      }
+
+      .headline {
+        font-family: var(--font-display);
+        font-size: calc(82 * var(--k));
+        font-weight: 200;
+        font-stretch: 132%;
+        font-variation-settings: "wdth" 132, "wght" 200;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-shadow: 0 4px 24px rgba(16, 40, 68, 0.16);
+      }
+
+      .headline-mask {
+        display: block;
+        overflow: hidden;
+        padding-right: calc(8 * var(--k));
+        padding-bottom: calc(4 * var(--k));
+        margin-bottom: calc(-4 * var(--k));
+      }
+
+      .headline-line {
+        display: block;
+      }
+
+      .headline-outline {
+        color: transparent;
+        -webkit-text-stroke: calc(1.85 * var(--k)) var(--cyan);
+        text-shadow: none;
+        filter: drop-shadow(0 3px 16px rgba(18, 52, 86, 0.22));
+      }
+
+      /* Middle Right: 2x2 Editorial Tile Cluster */
+      .tiles-cluster {
+        position: absolute;
+        right: calc(56 * var(--k));
+        top: calc(194 * var(--k));
+        z-index: 4;
+        display: grid;
+        grid-template-columns: calc(214 * var(--k)) calc(214 * var(--k));
+        grid-template-rows: calc(216 * var(--k)) calc(246 * var(--k));
+        gap: calc(18 * var(--k));
+        align-items: stretch;
+      }
+
+      /* Tile 1: Cyan Lens Card */
+      .lens-card {
+        background: var(--cyan);
+        color: var(--ink);
+        border-radius: calc(18 * var(--k));
+        padding: calc(20 * var(--k)) calc(20 * var(--k)) calc(19 * var(--k));
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+        box-shadow: 0 calc(18 * var(--k)) calc(38 * var(--k)) rgba(14, 42, 72, 0.16);
+        transition: transform 200ms var(--ease-out), background-color 180ms ease;
+      }
+
+      .lens-card:hover {
+        background: var(--cyan-hover);
+        transform: translateY(calc(-3 * var(--k)));
+      }
+
+      .lens-kicker {
+        font-family: var(--font-body);
+        font-size: calc(10.5 * var(--k));
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(11, 14, 19, 0.68);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .lens-title {
+        font-family: var(--font-display);
+        font-size: calc(23.5 * var(--k));
+        font-weight: 800;
+        font-stretch: 128%;
+        font-variation-settings: "wdth" 128, "wght" 800;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: var(--ink);
+        margin-top: calc(6 * var(--k));
+      }
+
+      .lens-sub {
+        font-family: var(--font-body);
+        font-size: calc(12.5 * var(--k));
+        font-weight: 400;
+        color: rgba(11, 14, 19, 0.8);
+        line-height: 1.3;
+      }
+
+      /* Tile 2: ALPINE / 26 */
+      .alpine-tile {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding-left: calc(10 * var(--k));
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .alpine-word {
+        font-family: var(--font-display);
+        font-size: calc(32 * var(--k));
+        font-weight: 700;
+        font-stretch: 136%;
+        font-variation-settings: "wdth" 136, "wght" 700;
+        line-height: 1;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: var(--white);
+        text-shadow: 0 4px 22px rgba(18, 46, 78, 0.28);
+      }
+
+      .alpine-num {
+        font-family: var(--font-display);
+        font-size: calc(62 * var(--k));
+        font-weight: 250;
+        font-stretch: 145%;
+        font-variation-settings: "wdth" 145, "wght" 250;
+        line-height: 0.96;
+        letter-spacing: 0.01em;
+        color: var(--white);
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 4px 22px rgba(18, 46, 78, 0.28);
+      }
+
+      /* Tile 3: Frosted Glass Circle with ↗ and 01 / 04 Progress Ring */
+      .circle-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .glass-circle {
+        position: relative;
+        width: calc(206 * var(--k));
+        height: calc(206 * var(--k));
+        border-radius: 50%;
+        background: var(--blue-circle-glass);
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(14 * var(--k));
+        color: var(--white);
+        box-shadow: 0 calc(16 * var(--k)) calc(34 * var(--k)) rgba(14, 38, 66, 0.18);
+        transition: transform 200ms var(--ease-out), background-color 200ms ease;
+      }
+
+      .glass-circle:hover {
+        background: rgba(30, 74, 114, 0.44);
+        transform: scale(1.03);
+      }
+
+      .glass-circle:hover .circle-arrow {
+        transform: translate(calc(3 * var(--k)), calc(-3 * var(--k)));
+      }
+
+      .progress-ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+        pointer-events: none;
+      }
+
+      .progress-track {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.24);
+        stroke-width: 1.5;
+      }
+
+      .progress-arc {
+        fill: none;
+        stroke: var(--cyan);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 520ms var(--ease-out);
+      }
+
+      .circle-arrow {
+        width: calc(24 * var(--k));
+        height: calc(24 * var(--k));
+        color: var(--white);
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .circle-counter {
+        font-family: var(--font-display);
+        font-size: calc(19 * var(--k));
+        font-weight: 600;
+        font-stretch: 126%;
+        font-variation-settings: "wdth" 126, "wght" 600;
+        letter-spacing: 0.08em;
+        font-variant-numeric: tabular-nums;
+        display: inline-flex;
+        align-items: baseline;
+        gap: calc(5 * var(--k));
+      }
+
+      .circle-total {
+        color: rgba(255, 255, 255, 0.62);
+        font-weight: 400;
+      }
+
+      /* Tile 4: Cream Product Card */
+      .product-card {
+        background: var(--cream);
+        color: var(--ink);
+        border-radius: calc(18 * var(--k));
+        padding: calc(14 * var(--k)) calc(18 * var(--k)) calc(18 * var(--k));
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+        overflow: hidden;
+        box-shadow: 0 calc(18 * var(--k)) calc(38 * var(--k)) rgba(14, 42, 72, 0.16);
+        transition: transform 200ms var(--ease-out), box-shadow 200ms ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(calc(-3 * var(--k)));
+        box-shadow: 0 calc(22 * var(--k)) calc(44 * var(--k)) rgba(14, 42, 72, 0.22);
+      }
+
+      .product-card:hover .product-img {
+        transform: scale(1.045);
+      }
+
+      .product-media {
+        width: 100%;
+        height: calc(146 * var(--k));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: calc(10 * var(--k));
+        background: var(--cream);
+      }
+
+      .product-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        mix-blend-mode: multiply;
+        transition: transform 320ms var(--ease-out);
+      }
+
+      .product-meta {
+        display: flex;
+        flex-direction: column;
+        gap: calc(5 * var(--k));
+        margin-top: calc(6 * var(--k));
+      }
+
+      .product-model {
+        font-family: var(--font-display);
+        font-size: calc(15.5 * var(--k));
+        font-weight: 800;
+        font-stretch: 130%;
+        font-variation-settings: "wdth" 130, "wght" 800;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+
+      .product-cta {
+        font-family: var(--font-body);
+        font-size: calc(10 * var(--k));
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(11, 14, 19, 0.68);
+        display: inline-flex;
+        align-items: center;
+        gap: calc(6 * var(--k));
+        transition: color 180ms ease;
+      }
+
+      .product-card:hover .product-cta {
+        color: var(--ink);
+      }
+
+      /* =========================================================
+         BOTTOM BAR: Story Card + Horizontal Rule & CTA + Socials
+         ========================================================= */
+      .bottom-band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(40 * var(--k));
+        z-index: 5;
+        display: grid;
+        grid-template-columns: calc(56 * var(--k)) auto 1fr auto 1fr auto calc(56 * var(--k));
+        align-items: end;
+      }
+
+      /* Hairline horizontal rule segments aligned to the CTA midline */
+      .rule-seg {
+        height: 1px;
+        background: var(--rule-color);
+        align-self: end;
+        margin-bottom: calc(25 * var(--k));
+        transform-origin: left center;
+      }
+
+      .rule-lead {
+        width: calc(56 * var(--k));
+      }
+
+      .rule-mid-left {
+        margin-left: calc(18 * var(--k));
+        margin-right: calc(18 * var(--k));
+      }
+
+      .rule-mid-right {
+        margin-left: calc(18 * var(--k));
+        margin-right: calc(18 * var(--k));
+      }
+
+      .rule-trail {
+        width: calc(56 * var(--k));
+      }
+
+      /* Bottom Left: Frosted Navy Glass Story Card */
+      .story-card {
+        width: calc(388 * var(--k));
+        padding: calc(13 * var(--k));
+        border-radius: calc(16 * var(--k));
+        background: var(--navy-glass);
+        backdrop-filter: blur(20px) saturate(135%);
+        -webkit-backdrop-filter: blur(20px) saturate(135%);
+        border: 1px solid var(--navy-glass-border);
+        display: grid;
+        grid-template-columns: calc(86 * var(--k)) 1fr;
+        gap: calc(15 * var(--k));
+        align-items: center;
+        box-shadow: 0 calc(16 * var(--k)) calc(34 * var(--k)) rgba(10, 28, 48, 0.24);
+      }
+
+      .story-thumb-wrap {
+        width: calc(86 * var(--k));
+        height: calc(86 * var(--k));
+        border-radius: calc(10 * var(--k));
+        overflow: hidden;
+        background: linear-gradient(135deg, #274f78, #80b3d4);
+        flex-shrink: 0;
+      }
+
+      .story-thumb {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .story-content {
+        display: flex;
+        flex-direction: column;
+        gap: calc(6 * var(--k));
+      }
+
+      .story-kicker {
+        font-family: var(--font-display);
+        font-size: calc(10.2 * var(--k));
+        font-weight: 700;
+        font-stretch: 126%;
+        font-variation-settings: "wdth" 126, "wght" 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+
+      .story-text {
+        font-family: var(--font-body);
+        font-size: calc(12.6 * var(--k));
+        font-weight: 400;
+        line-height: 1.42;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .story-readmore {
+        color: var(--white);
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-color: var(--cyan);
+        text-underline-offset: 3px;
+        transition: color 180ms ease;
+      }
+
+      .story-readmore:hover {
+        color: var(--cyan);
+      }
+
+      /* Bottom Centre: Cyan Explore Collection CTA */
+      .cta-explore {
+        height: calc(50 * var(--k));
+        padding: 0 calc(26 * var(--k));
+        border-radius: calc(5 * var(--k));
+        background: var(--cyan);
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: calc(11.8 * var(--k));
+        font-weight: 700;
+        font-stretch: 130%;
+        font-variation-settings: "wdth" 130, "wght" 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 calc(12 * var(--k)) calc(28 * var(--k)) rgba(12, 38, 66, 0.22);
+        transition: background-color 180ms ease, transform 180ms var(--ease-out);
+      }
+
+      .cta-explore:hover {
+        background: var(--cyan-hover);
+        transform: translateY(calc(-2 * var(--k)));
+      }
+
+      .cta-explore:active {
+        transform: translateY(0);
+      }
+
+      /* Bottom Right: Follow Us + 3 Round Outline Social Icons */
+      .social-block {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: calc(10 * var(--k));
+        margin-bottom: calc(6 * var(--k));
+      }
+
+      .social-label {
+        font-family: var(--font-display);
+        font-size: calc(11 * var(--k));
+        font-weight: 600;
+        font-stretch: 128%;
+        font-variation-settings: "wdth" 128, "wght" 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.88);
+        text-shadow: 0 1px 10px rgba(14, 38, 66, 0.28);
+      }
+
+      .social-row {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(10 * var(--k));
+      }
+
+      .social-btn {
+        width: calc(38 * var(--k));
+        height: calc(38 * var(--k));
+        border-radius: 50%;
+        border: 1.25px solid rgba(255, 255, 255, 0.52);
+        background: rgba(16, 40, 68, 0.18);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: var(--white);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out);
+      }
+
+      .social-btn svg {
+        width: calc(15 * var(--k));
+        height: calc(15 * var(--k));
+      }
+
+      .social-btn.is-cyan {
+        border-color: var(--cyan);
+        color: var(--cyan);
+        box-shadow: 0 0 calc(12 * var(--k)) rgba(68, 218, 253, 0.24);
+      }
+
+      .social-btn:hover {
+        border-color: var(--cyan);
+        color: var(--cyan);
+        background: rgba(16, 40, 68, 0.42);
+        transform: translateY(calc(-2 * var(--k)));
+      }
+
+      /* =========================================================
+         ONE-TIME CSS ENTRANCE CHOREOGRAPHY (~2.2s total)
+         ========================================================= */
+      @keyframes settleDown {
+        from {
+          opacity: 0;
+          transform: translateY(-12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes lineTypeUp {
+        from {
+          opacity: 0;
+          transform: translateY(108%);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes tileArrive {
+        from {
+          opacity: 0;
+          transform: translateY(20px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes drawRule {
+        from {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+        to {
+          opacity: 1;
+          transform: scaleX(1);
+        }
+      }
+
+      @keyframes fadeOnly {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* 1. Logo and nav settle */
+      .anim-nav {
+        opacity: 0;
+        animation: settleDown 0.56s var(--ease-out) 0.06s forwards;
+      }
+
+      /* 2. Dots, then eyebrow */
+      .anim-dots {
+        opacity: 0;
+        animation: riseIn 0.48s var(--ease-out) 0.26s forwards;
+      }
+
+      .anim-eyebrow {
+        opacity: 0;
+        animation: riseIn 0.48s var(--ease-out) 0.38s forwards;
+      }
+
+      /* 3. Each headline line types up in turn */
+      .anim-line-1 {
+        opacity: 0;
+        animation: lineTypeUp 0.62s var(--ease-out) 0.50s forwards;
+      }
+
+      .anim-line-2 {
+        opacity: 0;
+        animation: lineTypeUp 0.62s var(--ease-out) 0.65s forwards;
+      }
+
+      .anim-line-3 {
+        opacity: 0;
+        animation: lineTypeUp 0.66s var(--ease-out) 0.80s forwards;
+      }
+
+      /* 4. Lens card, ALPINE 26, glass circle, product card arrive */
+      .anim-lens {
+        opacity: 0;
+        animation: tileArrive 0.56s var(--ease-out) 0.96s forwards;
+      }
+
+      .anim-alpine {
+        opacity: 0;
+        animation: tileArrive 0.54s var(--ease-out) 1.09s forwards;
+      }
+
+      .anim-circle {
+        opacity: 0;
+        animation: tileArrive 0.56s var(--ease-out) 1.21s forwards;
+      }
+
+      .anim-product {
+        opacity: 0;
+        animation: tileArrive 0.58s var(--ease-out) 1.33s forwards;
+      }
+
+      /* 5. Story card and Explore Collection button */
+      .anim-story {
+        opacity: 0;
+        animation: riseIn 0.54s var(--ease-out) 1.48s forwards;
+      }
+
+      .anim-cta {
+        opacity: 0;
+        animation: riseIn 0.50s var(--ease-out) 1.60s forwards;
+      }
+
+      /* 6. Horizontal rule draws across */
+      .anim-rule-1 {
+        opacity: 0;
+        transform: scaleX(0);
+        animation: drawRule 0.46s var(--ease-out) 1.66s forwards;
+      }
+
+      .anim-rule-2 {
+        opacity: 0;
+        transform: scaleX(0);
+        animation: drawRule 0.48s var(--ease-out) 1.72s forwards;
+      }
+
+      .anim-rule-3 {
+        opacity: 0;
+        transform: scaleX(0);
+        animation: drawRule 0.48s var(--ease-out) 1.78s forwards;
+      }
+
+      .anim-rule-4 {
+        opacity: 0;
+        transform: scaleX(0);
+        animation: drawRule 0.40s var(--ease-out) 1.84s forwards;
+      }
+
+      /* 7. Social links fade in last (~2.24s completion) */
+      .anim-social {
+        opacity: 0;
+        animation: fadeOnly 0.40s var(--ease-out) 1.86s forwards;
+      }
+
+      /* =========================================================
+         INTERACTIVE EDITORIAL DRAWER & MOBILE MENU (HIDDEN ON LOAD)
+         ========================================================= */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(8, 22, 38, 0.52);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease;
+      }
+
+      .drawer-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(440px, 100vw);
+        z-index: 50;
+        background: rgba(14, 34, 56, 0.94);
+        backdrop-filter: blur(26px) saturate(140%);
+        -webkit-backdrop-filter: blur(26px) saturate(140%);
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        overflow-y: auto;
+        transform: translateX(102%);
+        transition: transform 280ms var(--ease-out);
+      }
+
+      .drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .drawer-title {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        font-stretch: 130%;
+        font-variation-settings: "wdth" 130, "wght" 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+
+      .drawer-close {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .drawer-close:hover {
+        border-color: var(--cyan);
+        color: var(--cyan);
+      }
+
+      .drawer-body {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        flex: 1;
+      }
+
+      .drawer-hero-img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 14px;
+        background: var(--cream);
+      }
+
+      .drawer-heading {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 700;
+        font-stretch: 130%;
+        font-variation-settings: "wdth" 130, "wght" 700;
+        line-height: 1.05;
+        text-transform: uppercase;
+      }
+
+      .drawer-copy {
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .spec-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 14px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .spec-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .spec-label {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.56);
+      }
+
+      .spec-value {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--white);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .drawer-primary-btn {
+        width: 100%;
+        height: 48px;
+        border-radius: 6px;
+        background: var(--cyan);
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        font-stretch: 128%;
+        font-variation-settings: "wdth" 128, "wght" 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 180ms ease;
+      }
+
+      .drawer-primary-btn:hover {
+        background: var(--cyan-hover);
+      }
+
+      .bag-item-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .bag-item-thumb {
+        width: 64px;
+        height: 48px;
+        border-radius: 8px;
+        object-fit: cover;
+        background: var(--cream);
+      }
+
+      .bag-qty-controls {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .qty-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+      }
+
+      .qty-btn:hover {
+        border-color: var(--cyan);
+        color: var(--cyan);
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field-label {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .field-input {
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--white);
+        font-size: 14px;
+      }
+
+      .field-error {
+        font-size: 12.5px;
+        color: #ff9f9f;
+      }
+
+      .field-success {
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--cyan);
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: rgba(68, 218, 253, 0.1);
+        border: 1px solid rgba(68, 218, 253, 0.28);
+      }
+
+      .mobile-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding-top: 8px;
+      }
+
+      .mobile-nav-item {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 500;
+        font-stretch: 130%;
+        font-variation-settings: "wdth" 130, "wght" 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: left;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--white);
+      }
+
+      .mobile-nav-item:hover {
+        color: var(--cyan);
+      }
+
+      /* Subtle Toast Feedback */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translate(-50%, 16px);
+        z-index: 60;
+        padding: 11px 18px;
+        border-radius: 8px;
+        background: rgba(14, 34, 56, 0.92);
+        border: 1px solid rgba(68, 218, 253, 0.45);
+        color: var(--white);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 200ms ease, transform 220ms var(--ease-out);
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      /* =========================================================
+         TABLET PORTRAIT (641px – 1024px): One-screen portrait hero
+         Header -> Photo -> Headline -> Story + 2x2 Tiles -> Action Row
+         ========================================================= */
+      @media (max-width: 1024px) and (min-width: 641px) {
+        .hero-shell {
+          display: block;
+          height: 100dvh;
+          min-height: 760px;
+          overflow: hidden;
+        }
+
+        .scene-media {
+          object-position: 50% 24%;
+        }
+
+        .scene-shade {
+          background:
+            linear-gradient(
+              180deg,
+              rgba(22, 52, 84, 0.28) 0%,
+              rgba(22, 52, 84, 0.04) 26%,
+              rgba(22, 52, 84, 0.24) 56%,
+              rgba(22, 52, 84, 0.56) 100%
+            ),
+            linear-gradient(
+              90deg,
+              rgba(22, 52, 84, 0.28) 0%,
+              rgba(22, 52, 84, 0) 58%,
+              rgba(22, 52, 84, 0.2) 100%
+            );
+        }
+
+        .stage {
+          width: 100%;
+          height: 100%;
+          padding: 26px 32px 26px;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          grid-template-rows: auto 1fr auto auto auto;
+          column-gap: 24px;
+          row-gap: 18px;
+          align-items: end;
+        }
+
+        .topbar {
+          position: static;
+          grid-column: 1 / -1;
+          grid-row: 1;
+        }
+
+        .wordmark {
+          font-size: 24px;
+        }
+
+        .nav-center {
+          gap: 14px;
+          font-size: 13.5px;
+        }
+
+        .nav-actions {
+          gap: 14px;
+        }
+
+        .icon-btn {
+          width: 36px;
+          height: 36px;
+        }
+
+        .icon-btn svg {
+          width: 20px;
+          height: 20px;
+        }
+
+        .bag-btn {
+          gap: 8px;
+          font-size: 13px;
+        }
+
+        .bag-count {
+          width: 26px;
+          height: 26px;
+          font-size: 12px;
+        }
+
+        /* Row 2 is open negative space showcasing the portrait photo */
+        .hero-copy {
+          position: static;
+          grid-column: 1 / -1;
+          grid-row: 3;
+          align-self: end;
+        }
+
+        .slider-dots {
+          gap: 10px;
+          margin-bottom: 12px;
+        }
+
+        .slider-dot {
+          width: 8px;
+          height: 8px;
+        }
+
+        .eyebrow {
+          font-size: 11.5px;
+          margin-bottom: 10px;
+        }
+
+        .headline {
+          font-size: clamp(40px, 6.2vw, 58px);
+        }
+
+        .headline-outline {
+          -webkit-text-stroke: 1.6px var(--cyan);
+        }
+
+        .tiles-cluster {
+          position: static;
+          grid-column: 2;
+          grid-row: 4;
+          grid-template-columns: 158px 158px;
+          grid-template-rows: 152px 172px;
+          gap: 12px;
+        }
+
+        .lens-card {
+          border-radius: 14px;
+          padding: 14px;
+        }
+
+        .lens-kicker {
+          font-size: 9px;
+        }
+
+        .lens-title {
+          font-size: 18px;
+        }
+
+        .lens-sub {
+          font-size: 11px;
+        }
+
+        .alpine-tile {
+          padding-left: 6px;
+        }
+
+        .alpine-word {
+          font-size: 22px;
+        }
+
+        .alpine-num {
+          font-size: 42px;
+        }
+
+        .glass-circle {
+          width: 146px;
+          height: 146px;
+          gap: 8px;
+        }
+
+        .circle-arrow {
+          width: 19px;
+          height: 19px;
+        }
+
+        .circle-counter {
+          font-size: 15px;
+          gap: 4px;
+        }
+
+        .product-card {
+          border-radius: 14px;
+          padding: 10px 12px 12px;
+        }
+
+        .product-media {
+          height: 98px;
+          border-radius: 8px;
+        }
+
+        .product-model {
+          font-size: 13px;
+        }
+
+        .product-cta {
+          font-size: 9px;
+        }
+
+        .bottom-band {
+          position: static;
+          display: contents;
+        }
+
+        .story-card {
+          grid-column: 1;
+          grid-row: 4;
+          width: 100%;
+          max-width: 360px;
+          padding: 12px;
+          border-radius: 14px;
+          grid-template-columns: 74px 1fr;
+          gap: 12px;
+          align-self: end;
+        }
+
+        .story-thumb-wrap {
+          width: 74px;
+          height: 74px;
+          border-radius: 8px;
+        }
+
+        .story-kicker {
+          font-size: 10.5px;
+        }
+
+        .story-text {
+          font-size: 12px;
+        }
+
+        .rule-lead,
+        .rule-trail,
+        .rule-mid-left,
+        .rule-mid-right {
+          display: none;
+        }
+
+        .cta-explore {
+          grid-column: 1;
+          grid-row: 5;
+          justify-self: start;
+          height: 46px;
+          padding: 0 26px;
+          border-radius: 5px;
+          font-size: 12.5px;
+        }
+
+        .social-block {
+          grid-column: 2;
+          grid-row: 5;
+          justify-self: end;
+          align-items: flex-end;
+          margin-bottom: 0;
+          gap: 6px;
+        }
+
+        .social-label {
+          font-size: 10px;
+        }
+
+        .social-row {
+          gap: 8px;
+        }
+
+        .social-btn {
+          width: 36px;
+          height: 36px;
+        }
+
+        .social-btn svg {
+          width: 14px;
+          height: 14px;
+        }
+      }
+
+      /* =========================================================
+         PHONE (<= 640px): Viewport-height masked hero + below fold
+         Burger nav, 2x2 tiles, story card, social row
+         ========================================================= */
+      @media (max-width: 640px) {
+        html,
+        body {
+          height: auto;
+          overflow-x: hidden;
+          background: #142c47;
+        }
+
+        .hero-shell {
+          display: block;
+          height: auto;
+          min-height: 100svh;
+          overflow: visible;
+          background: #142c47;
+        }
+
+        /* Photo & video confined to viewport-height hero and masked smoothly into the page */
+        .scene {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: auto;
+          height: 100svh;
+          min-height: 620px;
+          -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+        }
+
+        .scene-media {
+          object-position: 50% 18%;
+        }
+
+        .scene-shade {
+          background:
+            linear-gradient(
+              180deg,
+              rgba(20, 44, 71, 0.34) 0%,
+              rgba(20, 44, 71, 0.04) 24%,
+              rgba(20, 44, 71, 0.14) 56%,
+              rgba(20, 44, 71, 0.86) 94%,
+              #142c47 100%
+            );
+        }
+
+        .stage {
+          width: 100%;
+          height: auto;
+          padding: 0 20px 44px;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .topbar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 64px;
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          background: linear-gradient(180deg, rgba(16, 40, 68, 0.44) 0%, rgba(16, 40, 68, 0) 100%);
+          z-index: 25;
+        }
+
+        .wordmark {
+          font-size: 22px;
+        }
+
+        .nav-center {
+          display: none;
+        }
+
+        .nav-actions {
+          gap: 10px;
+        }
+
+        .icon-btn {
+          width: 40px;
+          height: 40px;
+        }
+
+        .icon-btn svg {
+          width: 20px;
+          height: 20px;
+        }
+
+        .bag-btn {
+          gap: 7px;
+          font-size: 12px;
+        }
+
+        .bag-count {
+          width: 24px;
+          height: 24px;
+          font-size: 11.5px;
+        }
+
+        .burger-btn {
+          display: inline-flex;
+        }
+
+        /* Viewport-height hero copy area */
+        .hero-copy {
+          position: relative;
+          left: auto;
+          top: auto;
+          min-height: calc(100svh - 88px);
+          justify-content: flex-end;
+          padding-top: 84px;
+          padding-bottom: 18px;
+        }
+
+        .slider-dots {
+          gap: 10px;
+          margin-bottom: 14px;
+        }
+
+        .slider-dot {
+          width: 8px;
+          height: 8px;
+        }
+
+        .eyebrow {
+          font-size: 11px;
+          letter-spacing: 0.2em;
+          margin-bottom: 12px;
+        }
+
+        .headline {
+          font-size: clamp(32px, 9.6vw, 46px);
+          line-height: 0.98;
+        }
+
+        .headline-outline {
+          -webkit-text-stroke: 1.4px var(--cyan);
+        }
+
+        /* Reorder bottom-band contents cleanly on phone:
+           CTA at bottom of hero -> 2x2 tiles -> Story card -> Social row */
+        .bottom-band {
+          position: static;
+          display: contents;
+        }
+
+        .rule-lead,
+        .rule-mid-left,
+        .rule-mid-right,
+        .rule-trail {
+          display: none;
+        }
+
+        .cta-explore {
+          order: 2;
+          width: 100%;
+          height: 50px;
+          border-radius: 6px;
+          font-size: 12px;
+          margin-bottom: 30px;
+        }
+
+        .tiles-cluster {
+          position: static;
+          order: 3;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto auto;
+          gap: 12px;
+          margin-bottom: 20px;
+        }
+
+        .lens-card {
+          min-height: 164px;
+          border-radius: 16px;
+          padding: 14px;
+        }
+
+        .lens-kicker {
+          font-size: 9.5px;
+        }
+
+        .lens-title {
+          font-size: 18px;
+        }
+
+        .lens-sub {
+          font-size: 11.5px;
+        }
+
+        .alpine-tile {
+          min-height: 164px;
+          padding: 16px 8px;
+          justify-content: center;
+        }
+
+        .alpine-word {
+          font-size: 22px;
+        }
+
+        .alpine-num {
+          font-size: 44px;
+        }
+
+        .circle-cell {
+          min-height: 186px;
+        }
+
+        .glass-circle {
+          width: 152px;
+          height: 152px;
+          gap: 8px;
+        }
+
+        .circle-arrow {
+          width: 20px;
+          height: 20px;
+        }
+
+        .circle-counter {
+          font-size: 16px;
+          gap: 4px;
+        }
+
+        .product-card {
+          border-radius: 16px;
+          padding: 12px 14px 14px;
+        }
+
+        .product-media {
+          height: 112px;
+          border-radius: 10px;
+        }
+
+        .product-model {
+          font-size: 13.5px;
+        }
+
+        .product-cta {
+          font-size: 9.5px;
+        }
+
+        .story-card {
+          order: 4;
+          width: 100%;
+          padding: 14px;
+          border-radius: 16px;
+          grid-template-columns: 80px 1fr;
+          gap: 14px;
+          margin-bottom: 26px;
+        }
+
+        .story-thumb-wrap {
+          width: 80px;
+          height: 80px;
+          border-radius: 10px;
+        }
+
+        .story-kicker {
+          font-size: 11px;
+        }
+
+        .story-text {
+          font-size: 13px;
+        }
+
+        .social-block {
+          order: 5;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          padding-top: 20px;
+          border-top: 1px solid rgba(255, 255, 255, 0.18);
+          margin-bottom: 0;
+        }
+
+        .social-label {
+          font-size: 11px;
+        }
+
+        .social-row {
+          gap: 10px;
+        }
+
+        .social-btn {
+          width: 44px;
+          height: 44px;
+        }
+
+        .social-btn svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .scene-media {
+          object-position: 50% 0%;
+        }
+      }
+
+      /* =========================================================
+         REDUCED MOTION: No entrance animations and no video
+         ========================================================= */
+      @media (prefers-reduced-motion: reduce) {
+        .scene-video {
+          display: none !important;
+        }
+
+        .anim-nav,
+        .anim-dots,
+        .anim-eyebrow,
+        .anim-line-1,
+        .anim-line-2,
+        .anim-line-3,
+        .anim-lens,
+        .anim-alpine,
+        .anim-circle,
+        .anim-product,
+        .anim-story,
+        .anim-cta,
+        .anim-rule-1,
+        .anim-rule-2,
+        .anim-rule-3,
+        .anim-rule-4,
+        .anim-social {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="hero-shell">
+      <!-- Full-bleed background plate + looping video + cool navy readability shade -->
+      <div class="scene" aria-hidden="true">
+        <img
+          class="scene-media scene-plate"
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/18a4a3c1-2af7-4c4a-9045-f6ddff26f4ca.jpg"
+          alt="Модель в белом зимнем пуховом комбинезоне, белой вязаной шапке и зеркальных ледяно-голубых горнолыжных очках КАИРН на заснеженном склоне"
+          width="1728"
+          height="1080"
+          fetchpriority="high"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+        <video
+          id="scene-video"
+          class="scene-media scene-video"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+          width="1152"
+          height="720"
+        ></video>
+        <div class="scene-shade"></div>
+      </div>
+
+      <!-- Measured 1546x1017 Desktop Stage (responsive on tablet/phone) -->
+      <div class="stage">
+        <!-- TOP BAR -->
+        <header class="topbar anim-nav">
+          <a href="#top" class="wordmark" id="brand-home" aria-label="КАИРН — На главную">
+            <span class="wordmark-ka">КА</span><span class="wordmark-irn">ИРН</span>
+          </a>
+
+          <nav class="nav-center" aria-label="Основная навигация">
+            <button type="button" class="nav-link" data-drawer="collection">КОЛЛЕКЦИЯ</button>
+            <span class="nav-sep" aria-hidden="true">/</span>
+            <button type="button" class="nav-link" data-drawer="world">НАШ МИР</button>
+          </nav>
+
+          <div class="nav-actions">
+            <button type="button" class="icon-btn" data-drawer="account" aria-label="Личный кабинет">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="bag-btn" data-drawer="bag" aria-label="Корзина">
+              <span>КОРЗИНА</span>
+              <span class="bag-count" id="bag-count">0</span>
+            </button>
+
+            <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- MIDDLE LEFT: Slider Dots, Eyebrow, Headline -->
+        <section class="hero-copy" aria-label="Главный экран Альпин 26">
+          <div class="slider-dots anim-dots" role="tablist" aria-label="Серии линз">
+            <button
+              type="button"
+              class="slider-dot is-active"
+              role="tab"
+              aria-selected="true"
+              aria-label="Серия 01: Синий иней"
+              data-slide="0"
+            ></button>
+            <button
+              type="button"
+              class="slider-dot"
+              role="tab"
+              aria-selected="false"
+              aria-label="Серия 02: Хром ледника"
+              data-slide="1"
+            ></button>
+            <button
+              type="button"
+              class="slider-dot"
+              role="tab"
+              aria-selected="false"
+              aria-label="Серия 03: Полярный лёд"
+              data-slide="2"
+            ></button>
+          </div>
+
+          <p class="eyebrow anim-eyebrow">СОЗДАНО ДЛЯ САМЫХ СНЕЖНЫХ ДНЕЙ</p>
+
+          <h1 class="headline">
+            <span class="headline-mask"><span class="headline-line anim-line-1">ФОРМА.</span></span>
+            <span class="headline-mask"><span class="headline-line anim-line-2">ФУНКЦИЯ.</span></span>
+            <span class="headline-mask"><span class="headline-line headline-outline anim-line-3">ВИДЕНИЕ</span></span>
+          </h1>
+        </section>
+
+        <!-- MIDDLE RIGHT: 2x2 Tile Cluster -->
+        <section class="tiles-cluster" aria-label="Ключевые модели Альпин 26">
+          <!-- Row 1, Col 1: Cyan Lens Card -->
+          <button type="button" class="lens-card anim-lens" id="lens-card" data-drawer="frame" aria-label="Изучить серию линз">
+            <span class="lens-kicker" id="lens-kicker">01 / СЕРИЯ ЛИНЗ</span>
+            <span class="lens-title" id="lens-title">СИНИЙ<br />ИНЕЙ</span>
+            <span class="lens-sub" id="lens-sub">Свежий взгляд на склон</span>
+          </button>
+
+          <!-- Row 1, Col 2: АЛЬПИН / 26 -->
+          <div class="alpine-tile anim-alpine" aria-label="Коллекция Альпин 26">
+            <span class="alpine-word">АЛЬПИН</span>
+            <span class="alpine-num">26</span>
+          </div>
+
+          <!-- Row 2, Col 1: Frosted Glass Circle with ↗ and 01 / 04 Progress Ring -->
+          <div class="circle-cell anim-circle">
+            <button type="button" class="glass-circle" id="edition-cycle" aria-label="Следующая серия линз (сейчас 01 из 04)">
+              <svg class="progress-ring" viewBox="0 0 206 206" aria-hidden="true">
+                <circle class="progress-track" cx="103" cy="103" r="100"></circle>
+                <circle
+                  class="progress-arc"
+                  id="progress-arc"
+                  cx="103"
+                  cy="103"
+                  r="100"
+                  stroke-dasharray="628.32"
+                  stroke-dashoffset="471.24"
+                ></circle>
+              </svg>
+              <svg class="circle-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="8 7 17 7 17 16"></polyline>
+              </svg>
+              <span class="circle-counter">
+                <span id="edition-index">01</span>
+                <span class="circle-total">/ 04</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Row 2, Col 2: Cream Product Card -->
+          <button type="button" class="product-card anim-product" data-drawer="frame" aria-label="Изучить оправу Модель 03">
+            <span class="product-media">
+              <img
+                class="product-img"
+                src="/src/assets/images/kairn_model03_goggles_1795809703597.jpg"
+                alt="Горнолыжная маска КАИРН Модель 03 с белой безободковой оправой и зеркальной голубой линзой"
+                loading="eager"
+                referrerpolicy="no-referrer"
+              />
+            </span>
+            <span class="product-meta">
+              <span class="product-model" id="product-model">МОДЕЛЬ 03</span>
+              <span class="product-cta">ИЗУЧИТЬ ОПРАВУ</span>
+            </span>
+          </button>
+        </section>
+
+        <!-- BOTTOM BAND: Story Card + Rule + CTA + Social Links -->
+        <footer class="bottom-band">
+          <div class="rule-seg rule-lead anim-rule-1" aria-hidden="true"></div>
+
+          <!-- Bottom Left: Frosted Navy Glass Story Card -->
+          <article class="story-card anim-story">
+            <div class="story-thumb-wrap">
+              <img
+                class="story-thumb"
+                src="/src/assets/images/kairn_glacier_skier_1795809705720.jpg"
+                alt="Горнолыжник спускается по солнечному снежному гребню"
+                loading="eager"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="story-content">
+              <p class="story-kicker">ЛЕДНИКОВАЯ КОЛЛЕКЦИЯ</p>
+              <p class="story-text">
+                Создано для вершин.<br />
+                Маски КАИРН делают каждый<br />
+                спуск чётким.
+                <button type="button" class="story-readmore" data-drawer="world">Подробнее</button>
+              </p>
+            </div>
+          </article>
+
+          <div class="rule-seg rule-mid-left anim-rule-2" aria-hidden="true"></div>
+
+          <!-- Bottom Centre: Cyan Explore Collection CTA sitting on the rule -->
+          <button type="button" class="cta-explore anim-cta" data-drawer="collection">
+            СМОТРЕТЬ КОЛЛЕКЦИЮ
+          </button>
+
+          <div class="rule-seg rule-mid-right anim-rule-3" aria-hidden="true"></div>
+
+          <!-- Bottom Right: Follow Us + 3 Round Outline Social Icons -->
+          <div class="social-block anim-social">
+            <span class="social-label">МЫ В СЕТИ</span>
+            <div class="social-row">
+              <button type="button" class="social-btn is-cyan" data-social="X (@kairnalpine)" aria-label="КАИРН в X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                </svg>
+              </button>
+              <button type="button" class="social-btn" data-social="Facebook (/kairnalpine)" aria-label="КАИРН в Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
+                </svg>
+              </button>
+              <button type="button" class="social-btn" data-social="Instagram (@kairn.alpine)" aria-label="КАИРН в Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rule-seg rule-trail anim-rule-4" aria-hidden="true"></div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Slide-over Editorial Drawer (hidden until user clicks an interactive control) -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+      <div class="drawer-head">
+        <h2 class="drawer-title" id="drawer-title">АЛЬПИН 26</h2>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Закрыть панель">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <!-- Non-intrusive Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const VIDEO_URL =
+          "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/823d013d-bf03-4967-b08f-63c3752df435.mp4";
+        const GOGGLES_IMG = "/src/assets/images/kairn_model03_goggles_1795809703597.jpg";
+        const SKIER_IMG = "/src/assets/images/kairn_glacier_skier_1795809705720.jpg";
+
+        function formatRub(amount) {
+          return amount.toLocaleString("ru-RU") + "\u00A0₽";
+        }
+
+        const EDITIONS = [
+          {
+            num: "01",
+            kicker: "01 / СЕРИЯ ЛИНЗ",
+            titleHtml: "СИНИЙ<br />ИНЕЙ",
+            titlePlain: "СИНИЙ ИНЕЙ",
+            sub: "Свежий взгляд на склон",
+            model: "МОДЕЛЬ 03",
+            vlt: "14% светопропускания · Кат. S3",
+            tint: "Зеркальная голубая цилиндрическая",
+            price: 34900,
+            desc: "Создана для яркого высокогорного солнца на ледниковых трассах. Торическая оптика усиливает контраст рельефа снега без искажения глубины."
+          },
+          {
+            num: "02",
+            kicker: "02 / СЕРИЯ ЛИНЗ",
+            titleHtml: "ХРОМ<br />ЛЕДНИКА",
+            titlePlain: "ХРОМ ЛЕДНИКА",
+            sub: "Высокогорная чёткость",
+            model: "МОДЕЛЬ 03 ПРО",
+            vlt: "11% светопропускания · Кат. S3",
+            tint: "Многослойный серебристо-ледяной хром",
+            price: 37900,
+            desc: "Двойная система вентиляции против запотевания для безоблачных спусков и сильного высокогорного ветра."
+          },
+          {
+            num: "03",
+            kicker: "03 / СЕРИЯ ЛИНЗ",
+            titleHtml: "ПОЛЯРНЫЙ<br />ЛЁД",
+            titlePlain: "ПОЛЯРНЫЙ ЛЁД",
+            sub: "Контраст без бликов",
+            model: "МОДЕЛЬ 04",
+            vlt: "18% светопропускания · Кат. S2",
+            tint: "Поляризованное бирюзовое зеркало",
+            price: 35900,
+            desc: "Сбалансированное светопропускание для переменчивой горной погоды и солнечных гребней с магнитным замком быстрой смены линз."
+          },
+          {
+            num: "04",
+            kicker: "04 / СЕРИЯ ЛИНЗ",
+            titleHtml: "ТУМАН<br />ВЕРШИН",
+            titlePlain: "ТУМАН ВЕРШИН",
+            sub: "Чёткость в пасмурный день",
+            model: "МОДЕЛЬ 05",
+            vlt: "48% светопропускания · Кат. S1",
+            tint: "Штормовая розово-ледяная линза",
+            price: 32900,
+            desc: "Разработана для плоского света и снегопада: проявляет малейшие перепады рельефа, чтобы каждый вираж оставался предсказуемым."
+          }
+        ];
+
+        const state = {
+          editionIdx: 0,
+          bag: []
+        };
+
+        /* =========================================================
+           1. SCENE VIDEO: Load & fade in once first frame is ready
+              Respects prefers-reduced-motion (no video when reduced)
+           ========================================================= */
+        const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const videoEl = document.getElementById("scene-video");
+
+        function initSceneVideo() {
+          if (!videoEl || reducedMotionQuery.matches) return;
+
+          let revealed = false;
+          const revealVideo = () => {
+            if (revealed) return;
+            revealed = true;
+            videoEl.classList.add("is-ready");
+          };
+
+          videoEl.src = VIDEO_URL;
+          videoEl.muted = true;
+          videoEl.loop = true;
+          videoEl.playsInline = true;
+
+          if (typeof videoEl.requestVideoFrameCallback === "function") {
+            videoEl.requestVideoFrameCallback(() => revealVideo());
+          }
+
+          videoEl.addEventListener("loadeddata", revealVideo, { once: true });
+          videoEl.addEventListener("canplay", revealVideo, { once: true });
+
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+              // Autoplay blocked fallback: plate remains cleanly visible
+            });
+          }
+
+          if (videoEl.readyState >= 2) {
+            revealVideo();
+          }
+        }
+
+        initSceneVideo();
+
+        /* =========================================================
+           2. EDITION CYCLE (Slider dots + Glass circle 01/04 ring)
+           ========================================================= */
+        const lensKicker = document.getElementById("lens-kicker");
+        const lensTitle = document.getElementById("lens-title");
+        const lensSub = document.getElementById("lens-sub");
+        const productModel = document.getElementById("product-model");
+        const editionIndex = document.getElementById("edition-index");
+        const editionCycleBtn = document.getElementById("edition-cycle");
+        const progressArc = document.getElementById("progress-arc");
+        const sliderDots = Array.from(document.querySelectorAll(".slider-dot"));
+        const CIRCUMFERENCE = 2 * Math.PI * 100;
+
+        function setEdition(index) {
+          state.editionIdx = ((index % EDITIONS.length) + EDITIONS.length) % EDITIONS.length;
+          const ed = EDITIONS[state.editionIdx];
+
+          lensKicker.textContent = ed.kicker;
+          lensTitle.innerHTML = ed.titleHtml;
+          lensSub.textContent = ed.sub;
+          productModel.textContent = ed.model;
+          editionIndex.textContent = ed.num;
+
+          const progress = (state.editionIdx + 1) / EDITIONS.length;
+          progressArc.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
+          editionCycleBtn.setAttribute(
+            "aria-label",
+            "Следующая серия линз (сейчас " + ed.num + " из 04: " + ed.titlePlain + ")"
+          );
+
+          const activeDotIdx = Math.min(state.editionIdx, sliderDots.length - 1);
+          sliderDots.forEach((dot, i) => {
+            const active = i === activeDotIdx;
+            dot.classList.toggle("is-active", active);
+            dot.setAttribute("aria-selected", active ? "true" : "false");
+          });
+        }
+
+        editionCycleBtn.addEventListener("click", () => {
+          setEdition(state.editionIdx + 1);
+        });
+
+        sliderDots.forEach((dot) => {
+          dot.addEventListener("click", () => {
+            const slide = Number(dot.getAttribute("data-slide") || 0);
+            setEdition(slide);
+          });
+        });
+
+        /* =========================================================
+           3. BAG COUNTER & TOAST HELPERS
+           ========================================================= */
+        const bagCountEl = document.getElementById("bag-count");
+        const toastEl = document.getElementById("toast");
+        let toastTimer = null;
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove("is-visible");
+          }, 2400);
+        }
+
+        function updateBagCount(bump) {
+          const total = state.bag.reduce((sum, item) => sum + item.qty, 0);
+          bagCountEl.textContent = String(total);
+          if (bump) {
+            bagCountEl.classList.remove("is-bumped");
+            void bagCountEl.offsetWidth;
+            bagCountEl.classList.add("is-bumped");
+            setTimeout(() => bagCountEl.classList.remove("is-bumped"), 260);
+          }
+        }
+
+        function addToBag(ed) {
+          const existing = state.bag.find((item) => item.num === ed.num);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            state.bag.push({
+              num: ed.num,
+              model: ed.model,
+              lens: ed.titlePlain,
+              price: ed.price,
+              qty: 1
+            });
+          }
+          updateBagCount(true);
+          showToast(ed.model + " (" + ed.titlePlain + ") добавлена в корзину");
+        }
+
+        /* =========================================================
+           4. INTERACTIVE EDITORIAL DRAWER & MOBILE BURGER MENU
+           ========================================================= */
+        const drawer = document.getElementById("drawer");
+        const drawerBackdrop = document.getElementById("drawer-backdrop");
+        const drawerTitle = document.getElementById("drawer-title");
+        const drawerBody = document.getElementById("drawer-body");
+        const drawerClose = document.getElementById("drawer-close");
+        const burgerBtn = document.getElementById("burger-btn");
+
+        function openDrawer(mode) {
+          drawerBody.innerHTML = "";
+          const ed = EDITIONS[state.editionIdx];
+
+          if (mode === "frame") {
+            drawerTitle.textContent = ed.kicker;
+            drawerBody.innerHTML = `
+              <img class="drawer-hero-img" src="${GOGGLES_IMG}" alt="Горнолыжная маска КАИРН ${ed.model}" referrerpolicy="no-referrer" />
+              <div>
+                <h3 class="drawer-heading">${ed.model} — ${ed.titlePlain}</h3>
+                <p class="drawer-copy" style="margin-top:8px;">${ed.desc}</p>
+              </div>
+              <div class="spec-grid">
+                <div class="spec-item"><span class="spec-label">Оптика</span><span class="spec-value">${ed.tint}</span></div>
+                <div class="spec-item"><span class="spec-label">Фильтрация</span><span class="spec-value">${ed.vlt}</span></div>
+                <div class="spec-item"><span class="spec-label">Оправа</span><span class="spec-value">Безободковый ТПУ · 118 г</span></div>
+                <div class="spec-item"><span class="spec-label">Цена</span><span class="spec-value">${formatRub(ed.price)}</span></div>
+              </div>
+              <button type="button" class="drawer-primary-btn" id="drawer-add-btn">В КОРЗИНУ — ${formatRub(ed.price)}</button>
+            `;
+            document.getElementById("drawer-add-btn").addEventListener("click", () => {
+              addToBag(ed);
+              openDrawer("bag");
+            });
+          } else if (mode === "collection") {
+            drawerTitle.textContent = "КОЛЛЕКЦИЯ АЛЬПИН 26";
+            const itemsHtml = EDITIONS.map(
+              (item, idx) => `
+              <div class="bag-item-row">
+                <img class="bag-item-thumb" src="${GOGGLES_IMG}" alt="КАИРН ${item.model}" referrerpolicy="no-referrer" />
+                <div>
+                  <div style="font-family:var(--font-display);font-size:12.5px;font-weight:700;letter-spacing:0.04em;">${item.model} · ${item.titlePlain}</div>
+                  <div style="font-size:12px;color:rgba(255,255,255,0.68);margin-top:3px;">${formatRub(item.price)}</div>
+                </div>
+                <button type="button" class="qty-btn" style="margin-left:auto;width:auto;padding:0 12px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:0.05em;" data-add-idx="${idx}">В КОРЗИНУ</button>
+              </div>
+            `
+            ).join("");
+
+            drawerBody.innerHTML = `
+              <p class="drawer-copy">Четыре точно откалиброванные серии линз для ледникового солнца, высокогорного ветра и широкого периферийного обзора.</p>
+              <div style="display:flex;flex-direction:column;gap:12px;">${itemsHtml}</div>
+            `;
+
+            drawerBody.querySelectorAll("[data-add-idx]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const idx = Number(btn.getAttribute("data-add-idx"));
+                setEdition(idx);
+                addToBag(EDITIONS[idx]);
+              });
+            });
+          } else if (mode === "world") {
+            drawerTitle.textContent = "ЛЕДНИКОВАЯ КОЛЛЕКЦИЯ";
+            drawerBody.innerHTML = `
+              <img class="drawer-hero-img" src="${SKIER_IMG}" alt="Горнолыжник на высокогорном ледниковом гребне" style="aspect-ratio:1/1;" referrerpolicy="no-referrer" />
+              <h3 class="drawer-heading">СОЗДАНО ДЛЯ ВЕРШИН</h3>
+              <p class="drawer-copy">Испытанная на высоте свыше 3 400 метров в метель и яркое высокогорное солнце, коллекция КАИРН Альпин 26 избавлена от лишних рамок, чтобы перед глазами оставались только рельеф снега и линия горизонта.</p>
+              <p class="drawer-copy">Каждая цилиндрическая зеркальная линза получает шесть вакуумных покрытий, гасящих ледяные блики и сохраняющих естественную фактуру склона.</p>
+              <button type="button" class="drawer-primary-btn" id="world-shop-btn">ИЗУЧИТЬ МОДЕЛЬ 03</button>
+            `;
+            document.getElementById("world-shop-btn").addEventListener("click", () => openDrawer("frame"));
+          } else if (mode === "bag") {
+            drawerTitle.textContent = "ВАША КОРЗИНА";
+            renderBagDrawer();
+          } else if (mode === "account") {
+            drawerTitle.textContent = "ЛИЧНЫЙ КАБИНЕТ";
+            drawerBody.innerHTML = `
+              <p class="drawer-copy">Войдите, чтобы управлять заказами коллекции Альпин 26, сменными магнитными линзами и закрытыми сезонными релизами.</p>
+              <form id="account-form" class="field-group" novalidate>
+                <label class="field-label" for="member-email">Электронная почта</label>
+                <input class="field-input" id="member-email" type="email" placeholder="skier@domain.ru" autocomplete="email" required />
+                <div id="account-msg"></div>
+                <button type="submit" class="drawer-primary-btn" style="margin-top:6px;">ПОЛУЧИТЬ ССЫЛКУ ДЛЯ ВХОДА</button>
+              </form>
+            `;
+            document.getElementById("account-form").addEventListener("submit", (e) => {
+              e.preventDefault();
+              const input = document.getElementById("member-email");
+              const msg = document.getElementById("account-msg");
+              const val = input.value.trim();
+              if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+                msg.className = "field-error";
+                msg.textContent = "Пожалуйста, введите корректный адрес электронной почты.";
+                return;
+              }
+              msg.className = "field-success";
+              msg.textContent = "Ссылка для входа отправлена на " + val + ". Проверьте входящие письма.";
+              input.value = "";
+            });
+          } else if (mode === "menu") {
+            drawerTitle.textContent = "МЕНЮ";
+            drawerBody.innerHTML = `
+              <nav class="mobile-nav-list" aria-label="Мобильная навигация">
+                <button type="button" class="mobile-nav-item" data-nav-target="collection">КОЛЛЕКЦИЯ</button>
+                <button type="button" class="mobile-nav-item" data-nav-target="world">НАШ МИР</button>
+                <button type="button" class="mobile-nav-item" data-nav-target="frame">МОДЕЛЬ 03</button>
+                <button type="button" class="mobile-nav-item" data-nav-target="account">КАБИНЕТ</button>
+                <button type="button" class="mobile-nav-item" data-nav-target="bag">КОРЗИНА (${bagCountEl.textContent})</button>
+              </nav>
+            `;
+            drawerBody.querySelectorAll("[data-nav-target]").forEach((btn) => {
+              btn.addEventListener("click", () => openDrawer(btn.getAttribute("data-nav-target")));
+            });
+          }
+
+          drawer.classList.add("is-open");
+          drawerBackdrop.classList.add("is-open");
+          drawer.setAttribute("aria-hidden", "false");
+          burgerBtn.setAttribute("aria-expanded", mode === "menu" ? "true" : "false");
+          drawerClose.focus();
+        }
+
+        function renderBagDrawer() {
+          if (state.bag.length === 0) {
+            drawerBody.innerHTML = `
+              <p class="drawer-copy">В вашей корзине пока нет товаров коллекции Альпин 26.</p>
+              <button type="button" class="drawer-primary-btn" id="empty-shop-btn">СМОТРЕТЬ КОЛЛЕКЦИЮ</button>
+            `;
+            document.getElementById("empty-shop-btn").addEventListener("click", () => openDrawer("collection"));
+            return;
+          }
+
+          const subtotal = state.bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+          const rows = state.bag
+            .map(
+              (item) => `
+            <div class="bag-item-row">
+              <img class="bag-item-thumb" src="${GOGGLES_IMG}" alt="КАИРН ${item.model}" referrerpolicy="no-referrer" />
+              <div>
+                <div style="font-family:var(--font-display);font-size:12.5px;font-weight:700;">${item.model}</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7);">${item.lens} · ${formatRub(item.price)}</div>
+              </div>
+              <div class="bag-qty-controls">
+                <button type="button" class="qty-btn" data-qty-delta="-1" data-item-num="${item.num}" aria-label="Уменьшить количество">−</button>
+                <span style="font-variant-numeric:tabular-nums;min-width:16px;text-align:center;">${item.qty}</span>
+                <button type="button" class="qty-btn" data-qty-delta="1" data-item-num="${item.num}" aria-label="Увеличить количество">+</button>
+              </div>
+            </div>
+          `
+            )
+            .join("");
+
+          drawerBody.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:12px;">${rows}</div>
+            <div class="spec-grid" style="margin-top:auto;">
+              <div class="spec-item"><span class="spec-label">Доставка</span><span class="spec-value">Бесплатно по России</span></div>
+              <div class="spec-item"><span class="spec-label">Итого</span><span class="spec-value">${formatRub(subtotal)}</span></div>
+            </div>
+            <button type="button" class="drawer-primary-btn" id="checkout-btn">ОФОРМИТЬ ЗАКАЗ — ${formatRub(subtotal)}</button>
+          `;
+
+          drawerBody.querySelectorAll("[data-qty-delta]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const delta = Number(btn.getAttribute("data-qty-delta"));
+              const num = btn.getAttribute("data-item-num");
+              const item = state.bag.find((i) => i.num === num);
+              if (!item) return;
+              item.qty += delta;
+              if (item.qty <= 0) {
+                state.bag = state.bag.filter((i) => i.num !== num);
+              }
+              updateBagCount(false);
+              renderBagDrawer();
+            });
+          });
+
+          document.getElementById("checkout-btn").addEventListener("click", () => {
+            state.bag = [];
+            updateBagCount(false);
+            closeDrawer();
+            showToast("Заказ коллекции Альпин 26 оформлен");
+          });
+        }
+
+        function closeDrawer() {
+          drawer.classList.remove("is-open");
+          drawerBackdrop.classList.remove("is-open");
+          drawer.setAttribute("aria-hidden", "true");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        }
+
+        document.querySelectorAll("[data-drawer]").forEach((el) => {
+          el.addEventListener("click", () => openDrawer(el.getAttribute("data-drawer")));
+        });
+
+        burgerBtn.addEventListener("click", () => openDrawer("menu"));
+        drawerClose.addEventListener("click", closeDrawer);
+        drawerBackdrop.addEventListener("click", closeDrawer);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+            closeDrawer();
+          }
+        });
+
+        document.getElementById("brand-home").addEventListener("click", (e) => {
+          e.preventDefault();
+          setEdition(0);
+          window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+        });
+
+        document.querySelectorAll("[data-social]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const label = btn.getAttribute("data-social");
+            showToast("КАИРН в " + label);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
